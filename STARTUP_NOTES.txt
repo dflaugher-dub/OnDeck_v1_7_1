@@ -1,0 +1,10 @@
+OnDeck v1.6.1 diagnostic startup fix.
+
+1. Stop older OnDeck instances.
+2. Extract this entire folder, not just the BAT file.
+3. Run Start_OnDeck.bat; keep its console open.
+4. If it stops, read the displayed Python error (the console now pauses).
+5. If it runs, visit http://localhost:8088/api/diagnostics.
+
+Set EVT_FILE in Start_OnDeck.bat to your live path.
+The display_position.json file from an older version can be copied into this folder.

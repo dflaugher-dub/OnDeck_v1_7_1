@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premier Results — On Deck</title>
+<style>
+:root{color-scheme:dark;--pink:#ce1a9f;--purple:#950875;--grey:#a8a8a8}
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#f8f8f8;font-family:Arial,Helvetica,sans-serif}
+.screen{min-height:100vh;padding:clamp(15px,2.2vw,38px) clamp(15px,2.8vw,52px);margin:0 auto;max-width:1800px}
+.header{display:flex;align-items:center;gap:clamp(12px,3vw,48px);border-bottom:2px solid #631455;padding-bottom:16px}
+.logo{flex:none;width:clamp(85px,11vw,170px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#870c71;border:4px solid white;border-radius:20px;box-shadow:inset 0 0 0 5px #870c71,inset 0 0 0 8px white;position:relative;font-family:Georgia,serif;font-size:clamp(44px,6vw,96px);font-weight:bold;line-height:1}
+.logo span{font-family:Georgia,serif;font-weight:normal;position:absolute;bottom:8%;font-size:clamp(8px,1vw,14px)}
+.headtext{flex:1;min-width:0;text-align:center}.title{font-size:clamp(34px,4.7vw,76px);font-weight:800;line-height:1.08}.event{font-size:clamp(23px,3.8vw,61px);line-height:1.1;font-weight:800;color:#fff;text-shadow:3px 3px 0 var(--purple);margin-top:8px;overflow-wrap:anywhere}.section{font-size:clamp(20px,2.8vw,44px);font-weight:750;margin-top:9px;color:#edabdd}
+.tablewrap{overflow-x:auto;margin-top:clamp(22px,3vw,50px)}table{border-collapse:collapse;width:100%;table-layout:fixed}th{text-align:left;font-size:clamp(20px,3.0vw,48px);padding:0 10px 12px;border-bottom:2px solid #6d2765}td{padding:clamp(7px,1vw,17px) 10px;font-size:clamp(19px,2.8vw,45px);font-weight:750;line-height:1.1;border-bottom:1px solid #2e2e2e;overflow-wrap:anywhere}th:nth-child(1){width:12%}th:nth-child(2){width:15%}th:nth-child(3){width:32%}th:nth-child(4){width:41%}
+.empty{font-size:26px;margin:50px 12px;color:#c6c6c6}.page-indicator{text-align:center;color:#edabdd;font-size:14px;margin-top:12px;font-weight:700;letter-spacing:.04em;min-height:18px}.status{font-size:13px;color:#999;padding:14px 0 0}.status.error{color:#ffa0a0}
+.controls{border-top:1px solid #555;padding:18px 24px;background:#171717;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}select,button{font-size:15px;padding:9px 11px;color:white;border-radius:6px;background:#303030;border:1px solid #6d6d6d}button{cursor:pointer}button:focus,select:focus{outline:2px solid #edabdd}.pill{color:#fff;background:#6e145e;border-radius:15px;padding:7px 10px}.diag{font-size:12px;color:#aaa;flex-basis:100%;overflow-wrap:anywhere}a{color:#edabdd}body.display .controls{display:none}body.display .status{display:none}
+@media(max-width:650px){.screen{padding:12px}.header{gap:9px}.logo{width:65px;border-width:2px;border-radius:8px;font-size:33px}.logo span{font-size:6px}.title{font-size:27px}.event{font-size:20px}.section{font-size:17px}td{font-size:15px;padding:9px 5px}th{font-size:15px;padding:8px 5px}th:nth-child(1){width:13%}th:nth-child(2){width:16%}th:nth-child(3){width:31%}th:nth-child(4){width:40%}}
+/* Compact 600px On Deck display; control page remains responsive and unchanged. */
+body.display .screen{width:100%;max-width:600px;min-height:100vh;padding:12px 10px;margin:0}
+body.display .header{gap:10px;padding-bottom:10px;align-items:center}
+body.display .logo{width:70px;border-width:2px;border-radius:10px;font-size:39px}
+body.display .logo span{font-size:6px}
+body.display .title{font-size:29px}
+body.display .event{font-size:21px;line-height:1.13;margin-top:5px;text-shadow:2px 2px 0 var(--purple)}
+body.display .section{font-size:18px;margin-top:5px}
+body.display .tablewrap{margin-top:16px;overflow-x:hidden}
+body.display th{font-size:15px;padding:4px 5px 8px}
+body.display td{font-size:17px;padding:9px 5px;line-height:1.12;overflow-wrap:break-word}
+body.display .page-indicator{font-size:14px;margin-top:13px}body.display th:nth-child(1){width:11%}body.display th:nth-child(2){width:15%}body.display th:nth-child(3){width:29%}body.display th:nth-child(4){width:45%}
+@media(max-width:420px){body.display .logo{width:54px;font-size:29px}body.display .title{font-size:24px}body.display .event{font-size:18px}body.display td{font-size:14px}}
+</style></head><body>
+<main class="screen"><header class="header"><div class="logo" aria-label="Premier Results placeholder logo">Pr<span>Premier results</span></div><div class="headtext"><div class="title">On Deck</div><div id="event" class="event">Waiting for event data</div><div id="section" class="section">&nbsp;</div></div></header>
+<div class="tablewrap"><table><thead><tr><th>Lane</th><th>Bib</th><th>Athlete</th><th>Team</th></tr></thead><tbody id="athletes"></tbody></table><div class="empty" id="empty">Loading the live EVT file…</div><div class="page-indicator" id="page-indicator" aria-live="off"></div></div><div id="status" class="status"></div></main>
+<section class="controls"><strong>On Deck Control</strong><span id="mode" class="pill">Loading</span><label>Section <select id="choose"></select></label><button id="manual">Show selected</button><button id="auto">Follow LSS</button><button id="back">Previous</button><button id="next">Next</button><a href="/?display=1" target="_blank" rel="noopener">Open display-only view</a><div id="diag" class="diag"></div><a href="/api/diagnostics" target="_blank" rel="noopener">LSS diagnostics</a></section>
+<script>
+const display=new URLSearchParams(location.search).get('display')==='1';if(display){document.body.classList.add('display');document.title='On Deck Display 600';}
+const $=id=>document.getElementById(id);let last=null,selectedValue='';
+const ROWS_PER_PAGE=6, PAGE_DURATION_MS=6000;
+let pageIndex=0,pageSignature='',pageStartedAt=Date.now();
+function keystr(k){return JSON.stringify(k)}
+function putCell(row,txt){let td=document.createElement('td');td.textContent=txt??'';row.appendChild(td)}
+function displayPage(c){
+  const entries=c?.entries||[];
+  const pages=Math.max(1,Math.ceil(entries.length/ROWS_PER_PAGE));
+  pageIndex=Math.min(pageIndex,pages-1);
+  const rows=entries.slice(pageIndex*ROWS_PER_PAGE,(pageIndex+1)*ROWS_PER_PAGE);
+  let body=$('athletes');body.replaceChildren();
+  for(let a of rows){let tr=document.createElement('tr');for(let val of [a.lane,a.bib,a.athlete,a.team])putCell(tr,val);body.appendChild(tr)}
+  $('empty').style.display=entries.length?'none':'block';
+  $('empty').textContent=c?'No athletes assigned in this section.':'No next scheduled heat available.';
+  $('page-indicator').textContent=pages>1?`Page ${pageIndex+1} of ${pages}  •  6 seconds per page`:'';
+}
+function render(s){last=s;let c=s.current;
+  $('event').textContent=c?.name||(s.finishlynx_key&&!s.manual?'End of scheduled events':'Event not available');
+  $('section').textContent=c?`Section ${c.section} of ${c.total_sections}`:'No next scheduled section';
+  // Only reset when the selected section or its actual roster changes, NOT on each poll.
+  const signature=JSON.stringify([s.selected,c?.name,c?.entries]);
+  if(signature!==pageSignature){pageSignature=signature;pageIndex=0;pageStartedAt=Date.now();}
+  displayPage(c);
+$('status').className='status'+(s.error?' error':'');$('status').textContent=s.error||`EVT loaded ${s.loaded_at||'not yet'}  •  ${s.manual?'Manual mode':'Following LSS'}`;
+$('mode').textContent=s.manual?'Manual override':'Following LSS → NEXT';
+$('diag').textContent=`EVT: ${s.evt_path} | Last successful reload: ${s.loaded_at||'none'} | LSS: ${s.lss_status} | TCP: ${s.lss_connected?'Connected':'Not connected'} | Raw bytes: ${s.lss_bytes||0} | Last raw: ${s.raw_preview||'none'} | Parsed packet: ${s.last_packet||'none'}${s.error?' | '+s.error:''}`;
+let optionSig=JSON.stringify(s.sections);if($('choose').dataset.sig!==optionSig){$('choose').replaceChildren();for(let x of s.sections){let op=document.createElement('option');op.value=keystr(x.key);op.textContent=`Event ${x.key[0]} / Round ${x.key[1]} / Section ${x.key[2]} — ${x.name}`;$('choose').appendChild(op)}$('choose').dataset.sig=optionSig}
+if(selectedValue&&s.sections.some(x=>keystr(x.key)===selectedValue))$('choose').value=selectedValue;
+else if(s.selected){$('choose').value=keystr(s.selected);selectedValue=$('choose').value}
+}
+async function refresh(){try{let r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw new Error(r.status);render(await r.json())}catch(e){$('status').textContent='Connection lost: '+e.message;$('status').className='status error'}}
+async function setMode(body){try{let r=await fetch('/api/select',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error(await r.text());selectedValue='';await refresh()}catch(e){alert('Could not change section: '+e.message)}}
+$('choose').addEventListener('change',()=>{selectedValue=$('choose').value});
+$('manual').onclick=()=>{if($('choose').value)setMode({mode:'manual',key:JSON.parse($('choose').value)})};
+$('auto').onclick=()=>{selectedValue='';setMode({mode:'auto'})};
+function step(delta){if(!last?.sections?.length)return;let keys=last.sections.map(x=>keystr(x.key)),idx=keys.indexOf($('choose').value);let next=Math.max(0,Math.min(keys.length-1,idx+delta));selectedValue=keys[next];setMode({mode:'manual',key:JSON.parse(selectedValue)})}
+$('back').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+refresh();setInterval(refresh,500);
+// Page rotation runs locally in each display window; it is independent of polling.
+setInterval(()=>{
+  const pages=Math.ceil((last?.current?.entries?.length||0)/ROWS_PER_PAGE);
+  if(pages<=1)return;
+  const now=Date.now();
+  if(now-pageStartedAt>=PAGE_DURATION_MS){
+    pageIndex=(pageIndex+1)%pages;
+    pageStartedAt=now;
+    displayPage(last.current);
+  }
+},200);
+</script></body></html>

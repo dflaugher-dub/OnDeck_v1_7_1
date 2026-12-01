@@ -1,0 +1,27 @@
+; OnDeck.lss - FinishLynx On Deck event/round/heat bridge
+; Version 1.2 - TCP scoreboard stream to OnDeck listener
+; Uses FinishLynx StartListHeader and StartedHeader event fields
+; Event number = \13\04, Round = \13\05, Heat = \13\06
+; No athlete records are sent: Python reads the live lynx.evt file.
+;
+; On the FINISHLYNX PC, copy this file to your FinishLynx directory,
+; usually C:\Lynx, then restart FinishLynx.
+; Scoreboard > Options > New; Script: OnDeck.lss
+; Serial Port: Network (connect); IP: ONDECK PC; Port: 5213
+; Running Time: Off; Results: Auto; Paging: unchecked.
+;
+;;StartListHeader
+\13\00EVENT=
+\13\04%s
+\13\00 ROUND=
+\13\05%s
+\13\00 HEAT=
+\13\06%s\r\n
+
+;;StartedHeader
+\13\00EVENT=
+\13\04%s
+\13\00 ROUND=
+\13\05%s
+\13\00 HEAT=
+\13\06%s\r\n

@@ -1,0 +1,10 @@
+OnDeck v1.7.1 - Launcher correction
+
+Start_OnDeck.bat now automatically opens:
+1) Main operator controls at http://127.0.0.1:8088/control (normal default browser).
+2) Positioned display-only window at http://127.0.0.1:8088/?display=1 (Edge/Chrome app mode), at saved X/Y dimensions.
+
+All existing Python, LSS, live EVT monitoring, next-section selection, and six-second paging behavior is unchanged.
+Close existing OnDeck instances before launching this version to avoid port conflicts.
+
+If the controls fail to appear, navigate directly to http://127.0.0.1:8088/control .
